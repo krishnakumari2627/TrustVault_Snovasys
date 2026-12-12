@@ -1,69 +1,132 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ShieldCheck,
+  Lock,
+  FileCheck2,
+  History,
+  UserCheck,
+  ArrowRight,
+} from "lucide-react";
 
-export default function Home() {
+const securityPillars = [
+  {
+    icon: Lock,
+    title: "Private Vault Storage",
+    description:
+      "Documents are stored in a private bucket with zero public URLs. Every byte is streamed only after server-side verification.",
+  },
+  {
+    icon: UserCheck,
+    title: "Granular View & Download Control",
+    description:
+      "Grant View-Only or View & Download permissions per user, enforced strictly on every API request.",
+  },
+  {
+    icon: FileCheck2,
+    title: "Instant Access Revocation",
+    description:
+      "No reusable signed URLs. Revoking access blocks subsequent view or download requests immediately.",
+  },
+  {
+    icon: History,
+    title: "Immutable Audit Trail",
+    description:
+      "Every login, upload, share, permission change, view, download, and revocation is recorded and protected from tampering.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen flex flex-col bg-[#0B1220] text-white">
+      <header className="border-b border-slate-800/80 bg-[#0B1220]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm shadow-blue-500/30">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <span className="text-lg font-semibold tracking-tight text-white">
+              TrustVault
+            </span>
+          </Link>
+
+          <nav className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800 hover:text-white"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Sign In
+            </Link>
+            <Link
+              href="/register"
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-500"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Create Account
+            </Link>
+          </nav>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+
+      <main className="flex-1">
+        <section className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-xs font-medium text-blue-300">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Server-Enforced Zero-Trust Document Sharing
+            </div>
+            <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              Share confidential documents with{" "}
+              <span className="text-blue-400">immediate revocation</span> and
+              full auditability.
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-slate-300">
+              TrustVault keeps sensitive files private by default, enforces
+              separate View and Download permissions on the server, and records
+              every security event in an immutable audit log.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/register"
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500"
+              >
+                Get Started
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:bg-slate-800"
+              >
+                Sign In to Vault
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {securityPillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="rounded-xl border border-slate-800 bg-[#111C33] p-6 shadow-sm"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600/15 text-blue-400">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h2 className="mt-4 text-base font-semibold text-white">
+                    {pillar.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    {pillar.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </main>
+
+      <footer className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+        TrustVault &mdash; Secure Document Sharing Platform
+      </footer>
     </div>
   );
 }
